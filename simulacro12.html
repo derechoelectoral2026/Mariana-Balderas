@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Simulacro INE V6 – Vocalía Ejecutiva Distrital (Formatos Oficiales)</title>
+<style>
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+body { font-family:'Segoe UI',sans-serif; background:#fff0f6; color:#222; min-height:100dvh; overflow-x:hidden; }
+
+/* HEADER */
+.header { background:linear-gradient(135deg,#880e4f,#e91e8c); color:white; padding:10px 14px; display:flex; align-items:center; gap:10px; box-shadow:0 2px 8px rgba(0,0,0,.2); position:sticky; top:0; z-index:200; }
+.header-logo { font-size:1.35rem; flex-shrink:0; }
+.header-text { flex:1; min-width:0; }
+.header h1 { font-size:.86rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.header p  { font-size:.6rem; opacity:.82; margin-top:1px; }
+.header-right { flex-shrink:0; text-align:right; }
+.timer { font-size:1.45rem; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:.5px; line-height:1; }
+.t-lbl { font-size:.55rem; opacity:.65; margin-top:1px; }
+.timer.warning { color:#ffe082; }
+.timer.danger  { color:#ff6b6b; animation:pulse 1s infinite; }
+@keyframes pulse { 0%,100%{opacity:1}50%{opacity:.45} }
+.progress-wrap { background:#f8bbd0; height:3px; }
+.progress-bar  { height:3px; background:#fff; transition:width .4s; }
+
+/* MAIN */
+.main { padding:12px 12px 80px; max-width:600px; margin:0 auto; }
+
+/* START */
+.start-screen { background:white; border-radius:14px; padding:22px 16px; box-shadow:0 2px 12px rgba(0,0,0,.08); margin-top:14px; text-align:center; }
+.start-screen h2 { font-size:1.2rem; color:#880e4f; margin-bottom:10px; line-height:1.3; }
+.info-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin:15px 0; }
+.info-card { background:#fce4ec; border-radius:10px; padding:11px 8px; }
+.info-card .num { font-size:1.5rem; font-weight:800; color:#880e4f; }
+.info-card .lbl { font-size:.72rem; color:#666; margin-top:2px; }
+.topic-section { text-align:left; margin:13px 0; }
+.topic-section-title { font-size:.71rem; font-weight:800; color:#880e4f; text-transform:uppercase; letter-spacing:.4px; margin-bottom:6px; padding-left:8px; border-left:3px solid #e91e8c; }
+.topic-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:10px; }
+.topic-pill { background:#fce4ec; border-radius:7px; padding:6px 10px; font-size:.75rem; color:#880e4f; display:flex; justify-content:space-between; gap:6px; }
+.topic-pill .cnt { font-weight:800; flex-shrink:0; }
+.level-banner { background:linear-gradient(135deg,#4a148c,#880e4f); color:white; border-radius:10px; padding:10px 12px; margin:10px 0; font-size:.78rem; text-align:left; line-height:1.45; }
+.level-banner strong { color:#ffe082; }
+.formats-banner { background:#fff3e0; border-left:3px solid #ff9800; border-radius:8px; padding:9px 11px; margin:8px 0; font-size:.74rem; text-align:left; color:#5d4037; line-height:1.5; }
+.formats-banner strong { color:#e65100; }
+
+/* QUESTION CARD */
+.question-card { background:white; border-radius:12px; padding:15px 13px; box-shadow:0 2px 10px rgba(0,0,0,.07); margin-bottom:12px; animation:fadeUp .25s ease; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)} }
+.q-meta { display:flex; justify-content:space-between; align-items:center; margin-bottom:11px; flex-wrap:wrap; gap:5px; }
+.q-badge { font-size:.66rem; font-weight:700; padding:3px 9px; border-radius:20px; text-transform:uppercase; }
+.q-right { display:flex; align-items:center; gap:5px; flex-wrap:wrap; }
+.q-num { color:#aaa; font-size:.75rem; }
+.q-type { font-size:.58rem; font-weight:700; padding:2px 7px; border-radius:10px; letter-spacing:.3px; }
+.q-type.seq { background:#e0f7fa; color:#006064; }
+.q-type.rel { background:#f3e5f5; color:#4a148c; }
+.q-type.cas { background:#fff3e0; color:#e65100; }
+.q-type.dir { background:#e8f5e9; color:#2e7d32; }
+
+/* PASSAGE */
+.passage { background:#fff0f6; border-left:4px solid #e91e8c; padding:10px 12px; border-radius:0 8px 8px 0; margin-bottom:12px; font-size:.83rem; line-height:1.7; }
+.passage-label { font-size:.64rem; font-weight:700; color:#880e4f; text-transform:uppercase; margin-bottom:5px; }
+
+/* QUESTION TEXT */
+.question-text { font-size:.9rem; font-weight:600; line-height:1.5; margin-bottom:13px; }
+
+/* LISTADO (para reactivos de secuencia / relación) */
+.listado { background:#fafafa; border:1px solid #e0e0e0; border-radius:9px; padding:11px 13px; margin-bottom:13px; font-size:.83rem; line-height:1.6; }
+.listado-title { font-size:.67rem; font-weight:700; color:#555; text-transform:uppercase; margin-bottom:7px; letter-spacing:.3px; }
+.listado ol, .listado ul { padding-left:22px; margin:0; }
+.listado li { margin-bottom:4px; }
+
+/* Relación de columnas */
+.rel-cols { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px; }
+.rel-col { background:#fafafa; border:1px solid #e0e0e0; border-radius:9px; padding:9px 10px; }
+.rel-col-title { font-size:.66rem; font-weight:800; color:#880e4f; text-transform:uppercase; margin-bottom:6px; letter-spacing:.3px; }
+.rel-col ol { padding-left:18px; margin:0; font-size:.8rem; line-height:1.5; }
+.rel-col ul { padding-left:0; list-style:none; margin:0; font-size:.8rem; line-height:1.5; }
+.rel-col li { margin-bottom:5px; }
+
+/* OPTIONS */
+.options { display:flex; flex-direction:column; gap:8px; }
+.option { display:flex; align-items:flex-start; gap:10px; padding:13px 12px; border:2px solid #e0e0e0; border-radius:10px; cursor:pointer; transition:border-color .13s,background .13s; font-size:.86rem; line-height:1.45; min-height:50px; }
+.option:active:not(.disabled) { border-color:#e91e8c; background:#fce4ec33; }
+.option.selected  { border-color:#e91e8c; background:#fce4ec55; }
+.option.correct   { border-color:#4caf50; background:#e8f5e9; }
+.option.incorrect { border-color:#f44336; background:#ffebee; }
+.option.disabled  { cursor:default; }
+.option-letter { width:26px; height:26px; border-radius:50%; background:#eee; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.75rem; flex-shrink:0; transition:background .13s,color .13s; }
+.option.selected  .option-letter { background:#e91e8c; color:white; }
+.option.correct   .option-letter { background:#4caf50; color:white; }
+.option.incorrect .option-letter { background:#f44336; color:white; }
+.opt-text { flex:1; }
+.opt-icon { flex-shrink:0; font-size:.9rem; }
+
+/* EXPLANATION */
+.explanation { margin-top:12px; padding:11px 12px; background:#fff0f6; border-radius:9px; border-left:4px solid #e91e8c; font-size:.81rem; line-height:1.65; display:none; }
+.explanation.show { display:block; }
+.explanation strong { color:#880e4f; }
+
+/* VER SOLUCIÓN */
+.ver-sol-wrap { text-align:center; margin-bottom:10px; }
+.btn-ver-sol { background:white; border:2px solid #e91e8c; color:#880e4f; padding:9px 20px; border-radius:9px; font-weight:700; font-size:.82rem; cursor:pointer; min-height:44px; transition:all .13s; }
+.btn-ver-sol:active { background:#fce4ec; }
+
+/* BUTTONS */
+.btn { padding:10px 18px; border-radius:10px; border:none; font-size:.85rem; font-weight:700; cursor:pointer; transition:all .15s; min-height:44px; }
+.btn:active { transform:scale(.96); }
+.btn-primary   { background:linear-gradient(135deg,#880e4f,#e91e8c); color:white; }
+.btn-primary:active   { opacity:.88; }
+.btn-primary:disabled { opacity:.4; cursor:not-allowed; }
+.btn-secondary { background:#f0f0f0; color:#555; }
+.btn-secondary:active { background:#e0e0e0; }
+.btn-lg { padding:13px 26px; font-size:.92rem; border-radius:12px; }
+.btn-sm { padding:9px 15px; font-size:.8rem; min-height:40px; }
+
+/* BOTTOM NAV */
+.nav-bar { position:fixed; bottom:0; left:0; right:0; background:white; border-top:1px solid #e0e0e0; padding:8px 14px; padding-bottom:max(8px,env(safe-area-inset-bottom)); display:flex; justify-content:space-between; align-items:center; gap:8px; box-shadow:0 -2px 10px rgba(0,0,0,.07); z-index:200; }
+.nav-info { font-size:.77rem; color:#888; line-height:1.4; }
+.nav-info span { color:#880e4f; font-weight:700; }
+.nav-btns { display:flex; gap:7px; flex-shrink:0; }
+
+/* RESULTS */
+.results-screen { background:white; border-radius:14px; padding:24px 16px; box-shadow:0 2px 12px rgba(0,0,0,.08); margin-top:14px; text-align:center; }
+.score-circle { width:108px; height:108px; border-radius:50%; margin:0 auto 16px; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:1.85rem; font-weight:900; color:white; }
+.score-good { background:linear-gradient(135deg,#4caf50,#81c784); }
+.score-mid  { background:linear-gradient(135deg,#ff9800,#ffb74d); }
+.score-low  { background:linear-gradient(135deg,#f44336,#e57373); }
+.score-sub  { font-size:.72rem; font-weight:600; opacity:.9; margin-top:2px; }
+.stats-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin:14px 0; }
+.stat-card { border-radius:10px; padding:12px 6px; }
+.stat-card .n { font-size:1.4rem; font-weight:800; }
+.stat-card .l { font-size:.7rem; margin-top:2px; }
+.stat-correct { background:#e8f5e9; color:#2e7d32; }
+.stat-wrong   { background:#ffebee; color:#c62828; }
+.stat-skip    { background:#fff8e1; color:#f57f17; }
+
+.area-row { display:grid; grid-template-columns:1fr 60px 42px; gap:7px; align-items:center; margin-bottom:9px; }
+.area-name { font-size:.78rem; font-weight:600; color:#333; text-align:left; }
+.area-bar-wrap { background:#f0f0f0; border-radius:10px; height:8px; overflow:hidden; }
+.area-bar { height:100%; border-radius:10px; transition:width .6s; }
+.area-pct { font-size:.78rem; font-weight:700; text-align:right; }
+
+.weak-banner { background:linear-gradient(135deg,#fff8e1,#ffecb3); border-left:4px solid #f9a825; padding:12px 14px; border-radius:9px; margin:13px 0; text-align:left; }
+.weak-banner h4 { color:#e65100; margin-bottom:6px; font-size:.87rem; }
+.weak-banner p  { font-size:.77rem; color:#555; margin-bottom:8px; line-height:1.5; }
+.weak-tags { display:flex; flex-wrap:wrap; gap:5px; }
+.weak-tag { background:white; color:#e65100; padding:4px 10px; border-radius:15px; font-size:.72rem; border:1px solid #ffb74d; font-weight:600; }
+
+.hidden { display:none !important; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-logo">🏛️</div>
+  <div class="header-text">
+    <h1>Vocalía Ejecutiva Distrital · V6</h1>
+    <p>Formatos oficiales · Casos · Ordenación · Relación · 🔀 Aleatorio</p>
+  </div>
+  <div class="header-right">
+    <div class="timer" id="timer">50:00</div>
+    <div class="t-lbl">tiempo restante</div>
+  </div>
+</div>
+<div class="progress-wrap"><div class="progress-bar" id="progressBar" style="width:0%"></div></div>
+
+<div class="main">
+  <!-- START SCREEN -->
+  <div class="start-screen" id="startScreen">
+    <h2>🏛️ Simulacro V6 · Formatos Oficiales</h2>
+    <p style="background:#fce4ec;border-radius:10px;padding:10px;color:#880e4f;font-weight:600;margin-bottom:13px;font-size:.81rem">
+      🎯 Vocalía Ejecutiva de Junta Distrital Ejecutiva
+    </p>
+    <div class="level-banner">
+      <strong>⚡ NIVEL AVANZADO</strong> — Integra los formatos reales del examen INE: cuestionamiento directo, ordenación (secuencia) y relación de columnas. Distractores jurídicamente plausibles y casos prácticos.
+    </div>
+    <div class="formats-banner">
+      <strong>📝 FORMATOS INCLUIDOS:</strong><br>
+      🟢 <strong>Directo:</strong> pregunta con 3 opciones sustantivas<br>
+      🔵 <strong>Secuencia:</strong> ordena elementos según un criterio<br>
+      🟣 <strong>Relación:</strong> vincula 2 columnas de conceptos<br>
+      🟠 <strong>Caso práctico:</strong> escenario y decisión institucional
+    </div>
+    <div class="info-grid">
+      <div class="info-card"><div class="num">40</div><div class="lbl">Preguntas</div></div>
+      <div class="info-card"><div class="num">50</div><div class="lbl">Minutos</div></div>
+      <div class="info-card"><div class="num">5</div><div class="lbl">Áreas</div></div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-section-title">🗳️ 1. Participación política (5 preguntas)</div>
+      <div class="topic-grid">
+        <div class="topic-pill"><span>1.1 Partidos políticos nacionales</span><span class="cnt">3</span></div>
+        <div class="topic-pill"><span>1.2 Candidaturas independientes</span><span class="cnt">2</span></div>
+      </div>
+      <div class="topic-section-title">⚖️ 2. Justicia electoral (8 preguntas)</div>
+      <div class="topic-grid">
+        <div class="topic-pill"><span>2.1 Sistema de medios de impugnación</span><span class="cnt">5</span></div>
+        <div class="topic-pill"><span>2.2 Violencia política contra mujeres</span><span class="cnt">2</span></div>
+        <div class="topic-pill"><span>2.3 Delitos electorales</span><span class="cnt">1</span></div>
+      </div>
+      <div class="topic-section-title">🏢 3. Instituto Nacional Electoral (5 preguntas)</div>
+      <div class="topic-grid">
+        <div class="topic-pill"><span>3.1 Órganos desconcentrados</span><span class="cnt">5</span></div>
+      </div>
+      <div class="topic-section-title">📋 4. Proceso electoral (16 preguntas)</div>
+      <div class="topic-grid">
+        <div class="topic-pill"><span>4.1 Procedimientos sustantivos</span><span class="cnt">16</span></div>
+      </div>
+      <div class="topic-section-title">💼 5. Gestión administrativa institucional (6 preguntas)</div>
+      <div class="topic-grid">
+        <div class="topic-pill"><span>5.1 Recursos financieros y materiales</span><span class="cnt">4</span></div>
+        <div class="topic-pill"><span>5.2 Gestión de recursos humanos en el INE</span><span class="cnt">2</span></div>
+      </div>
+    </div>
+    <div style="background:#f5f5f5;border-radius:9px;padding:10px 12px;margin-bottom:14px;font-size:.7rem;color:#555;text-align:left;line-height:1.6">
+      <strong style="color:#880e4f">📚 BIBLIOGRAFÍA OFICIAL (guía INE)</strong><br>
+      • LGIPE (2014) · LGMDE (2021) · LGPP (2023) · LGSMIME (2024)<br>
+      • Reglamento de Sesiones JLE/JDE del IFE (2008)<br>
+      • Políticas, Bases y Lineamientos en Adquisiciones del INE (2013)<br>
+      • Manual de Normas Administrativas en Materia de Recursos Financieros del INE (2019)<br>
+      • Reglamento de Quejas y Denuncias en VPMRG del INE (2020)<br>
+      • Reglamento de Quejas y Denuncias del INE (2020)
+    </div>
+    <button class="btn btn-primary btn-lg" style="width:100%" onclick="startExam()">Comenzar simulacro →</button>
+  </div>
+
+  <div id="examScreen" class="hidden"></div>
+  <div id="resultsScreen" class="hidden"></div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="nav-bar hidden" id="navBar">
+  <div class="nav-info">
+    Preg. <span id="navCurrent">1</span> de <span id="navTotal">40</span>
+  </div>
+  <div class="nav-btns">
+    <button class="btn btn-secondary btn-sm" id="btnPrev" onclick="prevQ()">← Ant.</button>
+    <button class="btn btn-primary  btn-sm" id="btnNext" onclick="nextQ()">Sig. →</button>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   BANCO DE PREGUNTAS — V6 FORMATOS OFICIALES
+   Vocalía Ejecutiva de Junta Distrital Ejecutiva
+   
+   Tipos:
+     t:"dir"  → Cuestionamiento directo
+     t:"cas"  → Caso práctico (con pasaje)
+     t:"seq"  → Secuencia / ordenación (listado numerado)
+     t:"rel"  → Relación de columnas (dos listas)
+═══════════════════════════════════════════════════════════════ */
+const Q = [
+
+  /* ══════════════════════════════════
+     1.1  PARTIDOS POLÍTICOS NACIONALES  (3)
+  ══════════════════════════════════ */
+  { sa:"1.1", sal:"Partidos políticos nacionales", area:"Participación política", t:"cas",
+    p:"El partido político nacional 'X' obtuvo los siguientes porcentajes de votación válida emitida: 2.8% en Presidente, 3.1% en Senadores y 2.5% en Diputados. No se coaligó y postuló candidatos propios en las tres elecciones.",
+    pt:"Caso práctico · Umbral de registro",
+    q:"Con base en la LGPP, ¿cuál es la situación jurídica del partido 'X' respecto a su registro al concluir el proceso electoral?",
+    o:["Pierde el registro, pues la ley exige alcanzar el 3% en las tres elecciones federales de manera concurrente",
+       "Conserva el registro, pues basta con obtener al menos el 3% en cualquiera de las elecciones federales ordinarias (en este caso Senadores)",
+       "Conserva el registro solo si el Consejo General emite resolución favorable caso por caso, analizando el promedio aritmético de las tres elecciones"],
+    c:1,
+    ex:"El Art. 94 de la LGPP establece que el partido conserva su registro si obtiene al menos el 3% de la votación válida emitida en CUALQUIERA de las elecciones federales ordinarias (Presidente, Senadores o Diputados). No se requiere alcanzarlo en las tres, ni se calcula un promedio. Como 'X' obtuvo 3.1% en Senadores, conserva el registro pese a no alcanzar el umbral en las otras dos elecciones." },
+
+  { sa:"1.1", sal:"Partidos políticos nacionales", area:"Participación política", t:"rel",
+    relTitle:"Relacione cada tipo de financiamiento con su destino conforme a la LGPP",
+    colA:{ title:"Tipo de financiamiento", items:["Ordinario para actividades permanentes","De campaña","Para actividades específicas"] },
+    colB:{ title:"Destino establecido en la ley", items:[
+      "a) Gastos de precampaña y campaña durante el proceso electoral",
+      "b) Educación, capacitación, investigación socioeconómica y política, y tareas editoriales",
+      "c) Sostenimiento de actividades ordinarias, estructura partidaria y pago de liderazgos",
+      "d) Actividades de representación en el extranjero sin regulación específica"] },
+    q:"Seleccione la opción con las relaciones correctas:",
+    o:["1c, 2a, 3b",
+       "1a, 2c, 3b",
+       "1b, 2a, 3d"],
+    c:0,
+    ex:"La LGPP distingue tres modalidades de financiamiento público: (1) ORDINARIO → sostenimiento de actividades ordinarias permanentes, estructura, liderazgos (opción c); (2) CAMPAÑA → gastos de precampaña y campaña durante el proceso electoral (opción a); (3) ACTIVIDADES ESPECÍFICAS → educación, capacitación, investigación socioeconómica y política, y tareas editoriales (opción b). La opción 'd' es distractor: no existe el rubro de representación en el extranjero sin regulación." },
+
+  { sa:"1.1", sal:"Partidos políticos nacionales", area:"Participación política", t:"dir",
+    q:"La Unidad Técnica de Fiscalización del INE detecta que un partido nacional reportó gastos de campaña sin comprobantes fiscales válidos por 8 millones de pesos y presentó su informe fuera del plazo reglamentario. ¿Qué consecuencias jurídicas puede enfrentar conforme a la LGPP y el Reglamento de Fiscalización?",
+    o:["Únicamente una amonestación pública, al ser irregularidades de carácter formal",
+       "Sanciones económicas proporcionales al monto no comprobado, reducción del financiamiento público y, en su caso, pérdida del registro si las irregularidades son graves, sistemáticas o si se rebasa el tope de gastos en al menos 5%",
+       "Solo la obligación de subsanar las omisiones en plazo adicional, sin sanciones pecuniarias"],
+    c:1,
+    ex:"El régimen sancionador prevé consecuencias graduadas: multas proporcionales al monto irregular, reducción del financiamiento (hasta 50%), y pérdida del registro cuando se rebase el tope de gastos en al menos 5% o haya irregularidades graves y sistemáticas. La presentación extemporánea del informe es infracción adicional sancionable." },
+
+  /* ══════════════════════════════════
+     1.2  CANDIDATURAS INDEPENDIENTES  (2)
+  ══════════════════════════════════ */
+  { sa:"1.2", sal:"Candidaturas independientes", area:"Participación política", t:"cas",
+    p:"Un aspirante a candidato independiente a Diputado federal presenta 15,000 apoyos mediante la aplicación móvil del INE. El distrito tiene 350,000 electores en la lista nominal. En la verificación, la DERFE encuentra: 8,500 apoyos válidos de la lista nominal del distrito, 4,000 duplicados y 2,500 de otras demarcaciones.",
+    pt:"Caso práctico · Verificación de apoyos",
+    q:"Con base en la LGIPE y los lineamientos aplicables, ¿procede el registro del aspirante?",
+    o:["Sí procede automáticamente, pues presentó más de 10,000 apoyos en total",
+       "No procede con sólo cumplir el 1% total de la lista nominal (3,500 apoyos válidos): la LGIPE también exige dispersión territorial — apoyos provenientes de al menos la mitad de las secciones del distrito con al menos el 1% en cada una; si no se acredita la dispersión, el registro se niega aun superando el umbral agregado",
+       "Procede pues los duplicados y apoyos de otros distritos se suman al total válido para el cálculo"],
+    c:1,
+    ex:"La LGIPE establece DOBLE requisito: (1) al menos 1% de la lista nominal del distrito (aquí 3,500 válidos), y (2) dispersión territorial: que los apoyos provengan de al menos la mitad de las secciones con al menos 1% en cada una. Duplicados y apoyos de otras demarcaciones NO cuentan. Cumplir sólo el total agregado no basta." },
+
+  { sa:"1.2", sal:"Candidaturas independientes", area:"Participación política", t:"seq",
+    listadoTitle:"Etapas del procedimiento de registro para una candidatura independiente a Diputado federal (desordenadas):",
+    listado:[
+      "Recolección del apoyo ciudadano mediante la aplicación móvil del INE durante el plazo legal",
+      "Obtención de la constancia como aspirante emitida por el Consejo Distrital",
+      "Verificación de apoyos por la DERFE y emisión del dictamen de cumplimiento",
+      "Presentación del aviso de intención ante el Consejo Distrital Ejecutivo correspondiente",
+      "Registro formal de la candidatura ante el Consejo Distrital en los plazos del calendario electoral"],
+    q:"¿Cuál es la secuencia cronológica correcta del procedimiento conforme a la LGIPE?",
+    o:["4, 2, 1, 3, 5",
+       "1, 2, 3, 4, 5",
+       "2, 4, 1, 5, 3"],
+    c:0,
+    ex:"El orden legal es: (4) Aviso de intención → (2) Constancia como aspirante → (1) Recolección de apoyos por la app → (3) Verificación por la DERFE y dictamen → (5) Registro formal de la candidatura. El error común es pensar que primero se recolectan apoyos; sin el aviso y la constancia previa, los apoyos no son válidos porque aún no se es aspirante formal." },
+
+  /* ══════════════════════════════════
+     2.1  SISTEMA DE MEDIOS DE IMPUGNACIÓN  (5)
+  ══════════════════════════════════ */
+  { sa:"2.1", sal:"Sistema de medios de impugnación en materia electoral", area:"Justicia electoral", t:"rel",
+    relTitle:"Relacione cada medio de impugnación con el acto que le corresponde impugnar (LGSMIME)",
+    colA:{ title:"Medio impugnativo", items:["Recurso de Revisión","Recurso de Apelación","Juicio de Inconformidad","Juicio para la Protección de Derechos Político-Electorales (JDC)"] },
+    colB:{ title:"Procedencia", items:[
+      "a) Resultados de cómputos distritales y validez de elecciones federales",
+      "b) Actos o resoluciones de órganos desconcentrados del INE (Juntas y Consejos Locales o Distritales)",
+      "c) Violación a los derechos político-electorales del ciudadano por cualquier autoridad o partido",
+      "d) Actos y resoluciones del Consejo General del INE y autoridades electorales federales que no sean cómputos",
+      "e) Sentencias firmes del TEPJF para revisión constitucional"] },
+    q:"Seleccione la opción con las relaciones correctas:",
+    o:["1b, 2d, 3a, 4c",
+       "1d, 2b, 3c, 4a",
+       "1a, 2c, 3d, 4b"],
+    c:0,
+    ex:"Correspondencias correctas: (1) Recurso de Revisión → actos de órganos desconcentrados del INE (b); (2) Recurso de Apelación → actos del Consejo General y autoridades electorales federales (d); (3) Juicio de Inconformidad → resultados de cómputos y validez de elecciones federales (a); (4) JDC → protección de derechos político-electorales del ciudadano (c). La opción 'e' es distractor: la revisión constitucional de sentencias del TEPJF se da vía Recurso de Reconsideración, no por estos medios." },
+
+  { sa:"2.1", sal:"Sistema de medios de impugnación en materia electoral", area:"Justicia electoral", t:"cas",
+    p:"Un Consejo Distrital emite acuerdo negando el registro de una fórmula de candidatos a Diputados federales, argumentando incumplimiento de la paridad de género. La notificación ocurrió un martes a las 10:00 horas durante el proceso electoral.",
+    pt:"Caso práctico · Impugnación distrital",
+    q:"Con base en la LGSMIME, ¿cuál es el medio impugnativo idóneo, la autoridad competente y el plazo?",
+    o:["Juicio de Inconformidad ante el TEPJF, dentro de los 4 días siguientes",
+       "Recurso de Revisión ante el Consejo General del INE, dentro de los 4 días siguientes a la notificación; durante el proceso electoral, plazos corren en días y horas hábiles todos (se computan de momento a momento)",
+       "Recurso de Apelación directo ante el TEPJF, dentro de los 10 días siguientes"],
+    c:1,
+    ex:"Los actos de órganos desconcentrados (Consejo Distrital) se impugnan mediante Recurso de Revisión ante el Consejo General. Durante proceso electoral, la LGSMIME establece que todos los días y horas son hábiles y los plazos se computan de momento a momento. El Recurso de Apelación procede contra actos del Consejo General; el Juicio de Inconformidad impugna cómputos, no registros." },
+
+  { sa:"2.1", sal:"Sistema de medios de impugnación en materia electoral", area:"Justicia electoral", t:"seq",
+    listadoTitle:"Actuaciones procesales que debe realizar la autoridad responsable al recibir un medio de impugnación (desordenadas):",
+    listado:[
+      "Remitir el expediente completo al órgano jurisdiccional o administrativo competente",
+      "Publicar el aviso de presentación en estrados para que terceros interesados comparezcan en 72 horas",
+      "Recibir el escrito de demanda y asentar razón del día y hora de presentación",
+      "Elaborar el informe circunstanciado con las consideraciones que estime pertinentes",
+      "Integrar el expediente con el escrito, las pruebas, las comparecencias de terceros y el informe circunstanciado"],
+    q:"¿Cuál es la secuencia correcta conforme a la LGSMIME?",
+    o:["3, 2, 5, 4, 1",
+       "3, 4, 2, 1, 5",
+       "2, 3, 4, 5, 1"],
+    c:0,
+    ex:"Orden correcto: (3) Recepción y razón → (2) Publicación en estrados (72 hrs para terceros) → (5) Integración del expediente con comparecencias y pruebas → (4) Informe circunstanciado → (1) Remisión al órgano competente. La autoridad responsable NO resuelve ni rechaza; sólo tramita. El aviso a terceros se publica antes de integrar para permitir su comparecencia." },
+
+  { sa:"2.1", sal:"Sistema de medios de impugnación en materia electoral", area:"Justicia electoral", t:"dir",
+    q:"¿Qué distingue al Recurso de Reconsideración del Juicio de Revisión Constitucional Electoral conforme a la LGSMIME?",
+    o:["Son el mismo medio con distintos nombres según sea elección federal o local",
+       "La Reconsideración procede ante la Sala Superior del TEPJF contra sentencias de Salas Regionales en asuntos federales cuando se planteó inaplicación de normas por inconstitucionalidad o hay importancia y trascendencia; el Juicio de Revisión Constitucional Electoral impugna actos de autoridades electorales de las entidades federativas en materia local ante el TEPJF",
+       "La Reconsideración solo la interponen ciudadanos y el Juicio de Revisión Constitucional solo partidos políticos"],
+    c:1,
+    ex:"La Reconsideración es recurso extraordinario federal ante la Sala Superior contra sentencias de Salas Regionales cuando hubo inaplicación por inconstitucionalidad o hay temas de importancia y trascendencia. El JRC es la vía de control constitucional de actos de autoridades electorales locales (OPLES, tribunales locales). Son medios distintos con procedencias específicas." },
+
+  { sa:"2.1", sal:"Sistema de medios de impugnación en materia electoral", area:"Justicia electoral", t:"dir",
+    q:"Una ciudadana considera que un acuerdo interno de su partido vulneró su derecho a ser postulada. El partido rechazó su inconformidad intrapartidaria. ¿Qué vía procesal procede y qué principio condiciona su procedencia?",
+    o:["Puede acudir directamente al TEPJF sin agotar instancia partidaria, pues los partidos no son autoridades formales",
+       "Debe promover JDC ante el TEPJF cumpliendo el principio de definitividad: haber agotado la instancia intrapartidaria, salvo que su agotamiento resulte inadecuado para reparar el derecho oportunamente dentro del proceso electoral",
+       "Debe presentar Recurso de Apelación ante el INE para que éste resuelva el conflicto intrapartidario"],
+    c:1,
+    ex:"El JDC protege derechos político-electorales frente a actos partidarios. Requiere definitividad: agotar instancias internas antes de acudir al TEPJF. La Sala Superior ha flexibilizado este requisito cuando el agotamiento previo no permita reparar oportunamente el derecho (acceso efectivo a la justicia). Los partidos son entidades de interés público: sus actos son impugnables vía JDC, no vía recursos administrativos del INE." },
+
+  /* ══════════════════════════════════
+     2.2  VIOLENCIA POLÍTICA CONTRA LAS MUJERES  (2)
+  ══════════════════════════════════ */
+  { sa:"2.2", sal:"Violencia política contra las mujeres en razón de género", area:"Justicia electoral", t:"cas",
+    p:"Una regidora electa denuncia ante la Junta Distrital del INE que el presidente municipal: sistemáticamente le niega acceso a información, no la convoca a sesiones de cabildo con tiempo razonable y ha hecho declaraciones públicas sobre su vida privada vinculándolas a su desempeño. Presenta pruebas documentales, grabaciones y testimonios.",
+    pt:"Caso práctico · Violencia política de género",
+    q:"Conforme al Reglamento de Quejas y Denuncias en VPMRG del INE (2020), ¿cuál es la actuación procesal correcta?",
+    o:["La Junta canaliza a la regidora a la autoridad municipal, pues los actos son del ámbito local y no electoral",
+       "La Junta recibe la queja; por reglas de competencia la remite al OPLE o Tribunal Electoral local según corresponda; aplica Protocolo con perspectiva de género, puede solicitar medidas cautelares de protección y dar vista a la Fiscalía Especializada en Delitos Electorales si hay conductas tipificadas",
+       "La Junta resuelve directamente pues toda conducta de VPMRG es competencia federal del INE"],
+    c:1,
+    ex:"Los actos descritos configuran violencia política simbólica, psicológica y por omisión. La competencia está distribuida: INE conoce lo federal; OPLE/Tribunal Local conocen lo local. La Junta Distrital aplica el Protocolo, puede recabar elementos, solicitar medidas cautelares y remitir a la autoridad competente. Si hay conducta delictiva (Art. 20 Bis LGMDE), también da vista a la FEDE." },
+
+  { sa:"2.2", sal:"Violencia política contra las mujeres en razón de género", area:"Justicia electoral", t:"rel",
+    relTitle:"Relacione cada tipo de violencia política de género con una conducta típica (LGAMVLV y Reglamento INE)",
+    colA:{ title:"Tipo", items:["Simbólica","Psicológica","Económica","Física"] },
+    colB:{ title:"Conducta típica", items:[
+      "a) Golpes, empujones o agresiones corporales a una candidata para impedir su participación",
+      "b) Mensajes en medios o redes que estereotipan a las mujeres como ineptas para cargos públicos",
+      "c) Restringir o condicionar recursos económicos asignados a una candidata o funcionaria por razón de género",
+      "d) Amenazas, hostigamiento, humillación o descalificación pública por su condición de mujer",
+      "e) Imposición de un candidato sin participación democrática del partido"] },
+    q:"Seleccione la opción con las relaciones correctas:",
+    o:["1b, 2d, 3c, 4a",
+       "1d, 2a, 3b, 4c",
+       "1a, 2c, 3d, 4b"],
+    c:0,
+    ex:"Correspondencias: SIMBÓLICA → mensajes que estereotipan y perpetúan dominación de género (b); PSICOLÓGICA → amenazas, hostigamiento, descalificación (d); ECONÓMICA → restringir recursos económicos (c); FÍSICA → agresiones corporales (a). La 'e' es distractor (es violencia interna partidaria pero no encaja específicamente en los cuatro tipos preguntados por razón de género)." },
+
+  /* ══════════════════════════════════
+     2.3  DELITOS ELECTORALES  (1)
+  ══════════════════════════════════ */
+  { sa:"2.3", sal:"Delitos electorales", area:"Justicia electoral", t:"cas",
+    p:"Durante la jornada electoral, un funcionario municipal acude al exterior de varias casillas acompañado de personal de su oficina, entregando despensas a ciudadanos después de que muestran la credencial marcada de haber votado. Un SE y dos representantes de partido documentan la conducta con videograbaciones y testigos.",
+    pt:"Caso práctico · Delito electoral",
+    q:"Conforme a la LGMDE, ¿qué tipo penal se configura y cuál es la actuación correcta de la Junta Distrital?",
+    o:["Es sólo falta administrativa; la Junta solo la documenta para el informe final",
+       "Se configura coacción del voto agravada por ser servidor público (Arts. 7 y 11 LGMDE): se requiere acreditar la entrega condicionada al sentido del voto o equivalente; la Junta resguarda pruebas, da vista al Consejo Distrital, notifica a la FEDE y lo hace constar en el acta circunstanciada",
+       "Sólo constituye delito si el funcionario actuaba en nombre de un partido político registrado"],
+    c:1,
+    ex:"Configura coacción/compra del voto con agravante por calidad de servidor público (Arts. 7 y 11 LGMDE): prisión, multa e inhabilitación. Elementos: entrega de bienes con relación temporal y lógica al sufragio. Actuación: documentar exhaustivamente, dar vista a la FEDE, al Consejo Distrital y registrar en acta circunstanciada." },
+
+  /* ══════════════════════════════════
+     3.1  ÓRGANOS DESCONCENTRADOS  (5)
+  ══════════════════════════════════ */
+  { sa:"3.1", sal:"Órganos desconcentrados", area:"Instituto Nacional Electoral", t:"rel",
+    relTitle:"Relacione a cada Vocal de la Junta Distrital con su atribución principal (LGIPE, Art. 90)",
+    colA:{ title:"Vocal", items:["Vocal Ejecutivo","Vocal del Registro Federal de Electores","Vocal de Organización Electoral","Vocal de Capacitación Electoral y Educación Cívica","Vocal de Administración"] },
+    colB:{ title:"Atribución principal", items:[
+      "a) Supervisar la actualización del padrón, lista nominal y entrega de credenciales en el distrito",
+      "b) Coordinar la integración de mesas directivas de casilla, la capacitación a ciudadanos sorteados y la educación cívica",
+      "c) Presidir la Junta, coordinar a los demás vocales, representar al INE en el distrito y ejecutar acuerdos del Consejo Distrital",
+      "d) Planear la ubicación de casillas, la recepción de paquetes y los cómputos distritales",
+      "e) Administrar los recursos humanos, financieros y materiales del órgano desconcentrado",
+      "f) Resolver en primera instancia las impugnaciones intrapartidarias del distrito"] },
+    q:"Seleccione la opción con las relaciones correctas:",
+    o:["1c, 2a, 3d, 4b, 5e",
+       "1a, 2c, 3b, 4d, 5f",
+       "1c, 2d, 3a, 4e, 5b"],
+    c:0,
+    ex:"Conforme al Art. 90 LGIPE y normatividad interna: (1) Ejecutivo → preside, coordina, representa, ejecuta (c); (2) RFE → padrón, lista nominal, credenciales (a); (3) Organización → ubicación de casillas, recepción de paquetes, cómputos (d); (4) Capacitación → integración de MDC, capacitación, educación cívica (b); (5) Administración → recursos humanos, financieros, materiales (e). La 'f' es distractor: las impugnaciones intrapartidarias no las resuelve la Junta." },
+
+  { sa:"3.1", sal:"Órganos desconcentrados", area:"Instituto Nacional Electoral", t:"dir",
+    q:"¿Cuál es la relación funcional correcta entre la Junta Distrital Ejecutiva y el Consejo Distrital?",
+    o:["Son órganos autónomos sin relación operativa",
+       "El Consejo Distrital se instala durante el proceso electoral como órgano colegiado con consejeros y representantes de partidos; la Junta es el brazo ejecutivo permanente; el Vocal Ejecutivo preside la Junta Y funge como Secretario del Consejo con voz pero sin voto, articulando ambos",
+       "El Consejo Distrital es superior jerárquico de la Junta y puede dar órdenes directas a los vocales sin mediación del Vocal Ejecutivo"],
+    c:1,
+    ex:"El diseño institucional articula un órgano ejecutivo permanente (Junta) con un órgano colegiado deliberativo temporal (Consejo Distrital durante proceso). El Vocal Ejecutivo preside la Junta y funge como Secretario del Consejo con voz pero sin voto. Esta figura garantiza la coordinación técnica-operativa con la representación política." },
+
+  { sa:"3.1", sal:"Órganos desconcentrados", area:"Instituto Nacional Electoral", t:"cas",
+    p:"En una sesión de Junta Distrital se somete a votación un acuerdo para modificar la ubicación propuesta de tres casillas ya aprobadas por el Consejo Distrital. Dos vocales votan a favor, dos en contra y el Vocal Ejecutivo se abstiene.",
+    pt:"Caso práctico · Competencia y votación",
+    q:"¿Qué determina el Reglamento de Sesiones de las Juntas Locales y Distritales Ejecutivas (2008) respecto a este escenario?",
+    o:["El acuerdo se aprueba por mayoría simple de presentes y el Vocal Ejecutivo puede abstenerse libremente",
+       "El acuerdo no procede: la modificación de ubicaciones ya aprobadas por el Consejo es de competencia de ese órgano y no de la Junta; adicionalmente, el Reglamento de Sesiones otorga voto de calidad al Vocal Ejecutivo en caso de empate, limitando su abstención en decisiones sustantivas",
+       "Queda en suspenso hasta que el Consejo General del INE resuelva en definitiva"],
+    c:1,
+    ex:"Dos análisis: (1) COMPETENCIA — la aprobación y modificación de ubicaciones de casillas corresponde al Consejo Distrital (colegiado con partidos), no a la Junta; (2) VOTACIÓN — el Reglamento de Sesiones JLE/JDE otorga voto de calidad al Vocal Ejecutivo en empates. El acuerdo es inválido por incompetencia material." },
+
+  { sa:"3.1", sal:"Órganos desconcentrados", area:"Instituto Nacional Electoral", t:"dir",
+    q:"La Junta Local Ejecutiva instruye a una Junta Distrital Ejecutiva que modifique un procedimiento que el propio Consejo General del INE reguló de manera distinta en acuerdo publicado en el DOF. ¿Cómo debe proceder el Vocal Ejecutivo Distrital?",
+    o:["Acatar la instrucción de la Junta Local, pues es su superior jerárquico directo",
+       "Aplicar el principio de jerarquía normativa: los acuerdos del Consejo General vinculan a todos los órganos desconcentrados y prevalecen sobre instrucciones operativas; aplicar el acuerdo del Consejo General, documentar por escrito la discrepancia ante la Junta Local y consultar formalmente a la Dirección Ejecutiva competente o al Consejo General",
+       "Decidir conforme a su propio criterio ignorando ambas"],
+    c:1,
+    ex:"Jerarquía normativa: Constitución > Ley > Reglamento > Acuerdos del Consejo General > Lineamientos > Instrucciones operativas. Un acuerdo del Consejo General vincula y no puede ser contradicho por instrucción operativa de la Junta Local. El Vocal Ejecutivo aplica la norma superior, documenta discrepancia y consulta por vías institucionales." },
+
+  { sa:"3.1", sal:"Órganos desconcentrados", area:"Instituto Nacional Electoral", t:"seq",
+    listadoTitle:"Actuaciones del Vocal Ejecutivo Distrital ante la ausencia prolongada por incapacidad médica de un Vocal de la Junta durante proceso electoral (desordenadas):",
+    listado:[
+      "Designación formal del encargado de despacho conforme a los lineamientos del Servicio Profesional",
+      "Instrucción operativa inmediata para garantizar continuidad de las actividades críticas del área",
+      "Reporte a la Junta Local Ejecutiva y a la Dirección Ejecutiva competente (p. ej. DECEyEC)",
+      "Recepción del aviso de incapacidad y revisión del sustento médico presentado",
+      "Documentación en acta y notificación a las áreas normativas de recursos humanos del INE"],
+    q:"¿Cuál es la secuencia correcta conforme al Estatuto del SPEN y el Reglamento Interior del INE?",
+    o:["4, 2, 3, 1, 5",
+       "2, 4, 1, 5, 3",
+       "3, 1, 5, 2, 4"],
+    c:0,
+    ex:"Orden: (4) Recepción del aviso y revisión del sustento → (2) Instrucción operativa inmediata para continuidad → (3) Reporte a Junta Local y DECEyEC → (1) Designación formal del encargado de despacho conforme a lineamientos → (5) Documentación y notificación a RH. La lógica: primero se atiende la continuidad operativa, luego se escala y se formaliza la suplencia conforme al Servicio." },
+
+  /* ══════════════════════════════════
+     4.1  PROCEDIMIENTOS SUSTANTIVOS  (16)
+  ══════════════════════════════════ */
+  { sa:"4.1", sal:"Procedimientos sustantivos del proceso electoral", area:"Proceso electoral", t:"seq",
+    listadoTitle:"Etapas del proceso electoral federal ordinario (LGIPE, desordenadas):",
+    listado:[
+      "Dictamen y declaraciones de validez de la elección de Presidente de la República",
+      "Jornada electoral",
+      "Preparación de la elección",
+      "Resultados y declaraciones de validez de las elecciones de Diputados y Senadores"],
+    q:"¿Cuál es la secuencia correcta conforme al Art. 208 de la LGIPE?",
+    o:["3, 2, 4, 1",
+       "2, 3, 4, 1",
+       "3, 4, 2, 1"],
+    c:0,
+    ex:"Las cuatro etapas del proceso electoral federal son, en orden: (3) Preparación de la elección → (2) Jornada electoral → (4) Resultados y declaraciones de validez de Diputados y Senadores → (1) Dictamen y declaraciones de validez de Presidente de la República. Cada etapa tiene actos, plazos y responsables específicos. La etapa de Presidente es la última porque su validación final corresponde al Tribunal." },
+
+  { sa:"4.1", sal:"Procedimientos sustantivos del proceso electoral", area:"Proceso electoral", t:"seq",
+    listadoTitle:"Procedimiento para integrar Mesas Directivas de Casilla (desordenadas):",
+    listado:[
+      "Insaculación del 13% del total de ciudadanos de cada sección electoral, sin que el número sea menor a 50",
+      "Determinación de las funciones que cada ciudadano desempeñará según su escolaridad",
+      "Notificación del nombramiento a los integrantes de las mesas directivas",
+      "Capacitación de los ciudadanos seleccionados y elección de aquellos que resulten aptos",
+      "Sorteo de las 26 letras del alfabeto para obtener una con la que se seleccionará a los ciudadanos",
+      "Insaculación de los ciudadanos que no tengan impedimento para desempeñarse en un cargo",
+      "Sorteo del mes del calendario que será la base, junto con el siguiente, para la insaculación"],
+    q:"¿Cuál es la secuencia correcta conforme a la LGIPE?",
+    o:["7, 1, 4, 5, 6, 2, 3",
+       "1, 4, 7, 6, 5, 2, 3",
+       "2, 3, 4, 5, 7, 1, 6"],
+    c:0,
+    ex:"Orden conforme a la LGIPE: (7) Sorteo del MES base → (1) Primera INSACULACIÓN del 13% de la sección → (4) CAPACITACIÓN de los insaculados y selección de aptos → (5) Sorteo de la LETRA del alfabeto → (6) Segunda INSACULACIÓN entre capacitados aptos → (2) DETERMINACIÓN de funciones por escolaridad → (3) NOTIFICACIÓN del nombramiento. Este es precisamente el ejemplo que aparece en la guía oficial del INE." },
+
+  { sa:"4.1", sal:"Procedimientos sustantivos del proceso electoral", area:"Proceso electoral", t:"rel",
+    relTitle:"Relacione cada herramienta informativa/oficial con su naturaleza jurídica",
+    colA:{ title:"Instrumento", items:["PREP","Conteo Rápido","Cómputo Distrital"] },
+    colB:{ title:"Naturaleza", items:[
+      "a) Procedimiento oficial realizado por el Consejo Distrital el miércoles siguiente a la jornada, que suma actas de todas las casillas y puede incluir recuentos",
+      "b) Ejercicio estadístico con muestra probabilística aprobada por el Consejo General; resultados con intervalos de confianza, informativos pero no oficiales",
+      "c) Sistema informativo que difunde resultados preliminares conforme se capturan actas; cifras no oficiales",
+      "d) Resolución jurisdiccional del TEPJF que determina la validez de la elección"] },
+    q:"Seleccione la opción con las relaciones correctas:",
+    o:["1c, 2b, 3a",
+       "1a, 2c, 3b",
+       "1b, 2a, 3c"],
+    c:0,
+    ex:"PREP (c): sistema informativo con actas capturadas, NO oficial. Conteo Rápido (b): ejercicio estadístico con muestra probabilística e intervalos, informativo pero riguroso, NO oficial. Cómputo Distrital (a): es el ÚNICO procedimiento oficial, realizado por el Consejo Distrital el miércoles posterior a la jornada. La 'd' es distractor: la declaración de validez de la elección presidencial la hace el TEPJF, pero no es el cómputo." },
+
+  { sa:"4.1", sal:"Procedimientos sustantivos del proceso electoral", area:"Proceso electoral", t:"cas",
+    p:"El día de la jornada, el Presidente de una MDC no se presenta a las 7:30 am. A las 8:15 am tampoco se ha presentado el primer suplente. Están presentes: el Secretario propietario, ambos Escrutadores propietarios y dos electores de la fila.",
+    pt:"Caso práctico · Sustitución en casilla",
+    q:"¿Cómo debe procederse para la instalación conforme a la LGIPE?",
+    o:["La casilla no puede instalarse; se levanta acta circunstanciada enviándola al Consejo Distrital",
+       "Aplica el corrimiento: Secretario → Presidente, Primer Escrutador → Secretario, Segundo Escrutador → Primer Escrutador y, si falta integrante, puede habilitarse a un elector de la fila que esté en la Lista Nominal de la sección como Segundo Escrutador, siempre que no sea representante ni candidato; debe asentarse en el Acta de Jornada",
+       "Se espera hasta las 10:00 am; si persiste la ausencia, el CAE designa a cualquier persona de su confianza para presidir"],
+    c:1,
+    ex:"La LGIPE regula corrimiento y sustitución: funcionarios propietarios > suplentes > corrimiento en cargos > electores de la fila que estén en la Lista Nominal. Restricciones: el sustituto no puede ser representante ni candidato y debe estar en la Lista Nominal de la sección. Todo se asienta en el Acta de Jornada y en el Acta de Incidentes. La omisión puede configurar causal de nulidad." },
+
+  { sa:"4.1", sal:"Procedimientos sustantivos del proceso electoral", area:"Proceso electoral", t:"dir",
+    q:"¿Cuándo procede el recuento total de votos en sede distrital conforme a la LGIPE?",
+    o:["Sólo cuando lo soliciten expresamente todos los partidos por unanimidad",
+       "Cuando la diferencia entre el primer y segundo lugar sea igual o menor al 1% y exista solicitud expresa del representante del partido o candidato que tenga el segundo lugar; se desarrolla en grupos de trabajo simultáneos conforme al acuerdo respectivo",
+       "Automáticamente en cualquier elección donde haya más de tres candidatos"],
+    c:1,
+    ex:"El recuento total procede cuando la diferencia entre primer y segundo lugar es ≤ 1% y existe solicitud expresa del representante que ocupa el segundo lugar. Los recuentos se desarrollan en grupos de trabajo simultáneos para eficiencia operativa, conforme al acuerdo que emita el propio Consejo Distrital. El recuento parcial procede por causales específicas por casilla." },
+
+  { sa:"4.1", sal:"Procedimientos sustantivos del proceso electoral", area:"Proceso electoral", t:"seq",
+    listadoTitle:"Documentos que integran el expediente de casilla al final de la jornada (a ordenar cronológicamente por su elaboración durante el día):",
+    listado:[
+      "Acta de la Jornada Electoral (apartado de cierre)",
+      "Acta de instalación de la casilla",
+      "Acta de escrutinio y cómputo por tipo de elección",
+      "Acta de la Jornada Electoral (apartado de instalación y desarrollo)",
+      "Acta de incidentes (consolidada al cierre)"],
+    q:"¿Cuál es la secuencia cronológica de elaboración durante la jornada?",
+    o:["2, 4, 1, 3, 5",
+       "4, 2, 3, 1, 5",
+       "2, 1, 4, 5, 3"],
+    c:0,
+    ex:"Cronología: (2) Acta de instalación → (4) Acta de Jornada en su apartado de instalación/desarrollo que se va llenando → (1) Acta de Jornada en su apartado de cierre (al concluir la votación) → (3) Actas de escrutinio y cómputo por tipo de elección (al escrutar) → (5) Acta de incidentes, que se consolida al cierre recogiendo lo asentado durante el día." },
+
+  { sa:"4.1", sal:"Procedimientos sustantivos del proceso electoral", area:"Proceso electoral", t:"rel",
+    relTitle:"Relacione cada tipo de casilla con la modalidad de votación aplicable",
+    colA:{ title:"Tipo de casilla", items:["Básica","Contigua","Extraordinaria","Especial"] },
+    colB:{ title:"Característica operativa", items:[
+      "a) Se instala en la misma sección cuando el número de electores excede el máximo permitido por casilla",
+      "b) Se instala en puntos de afluencia para electores en tránsito fuera de su sección; número limitado de boletas; solo votan cargos compatibles con su situación territorial",
+      "c) Se instala en la sección electoral principal para electores de la sección con la primera letra del alfabeto del apellido",
+      "d) Se instala en zonas de difícil acceso o circunstancias especiales de la geografía seccional",
+      "e) Se instala exclusivamente para personal del INE en sus oficinas centrales"] },
+    q:"Seleccione la opción con las relaciones correctas:",
+    o:["1c, 2a, 3d, 4b",
+       "1a, 2c, 3b, 4d",
+       "1d, 2b, 3a, 4c"],
+    c:0,
+    ex:"Correspondencias LGIPE: BÁSICA (c) → primera casilla de la sección; CONTIGUA (a) → cuando se supera el número máximo de electores por casilla; EXTRAORDINARIA (d) → zonas de difícil acceso o características geográficas especiales; ESPECIAL (b) → electores en tránsito, cupo limitado, votan sólo cargos compatibles territorialmente. La 'e' es distractor." },
+
+  { sa:"4.1", sal:"Procedimientos sustantivos del proceso electoral", area:"Proceso electoral", t:"cas",
+    p:"Durante el escrutinio, el Presidente de una MDC detecta que hay 650 votos contabilizados pero sólo 620 ciudadanos marcados en la Lista Nominal como 'Votó'. No hay errores aritméticos en la suma de votos por opción.",
+    pt:"Caso práctico · Inconsistencia de actas",
+    q:"¿Cómo debe procederse y qué efectos jurídicos tendrá?",
+    o:["La casilla se anula en sede por los propios funcionarios; se rompen las boletas y se levanta acta única",
+       "Los funcionarios asientan la inconsistencia en el Acta de Escrutinio y Cómputo y en el Acta de Incidentes; el expediente se entrega al Consejo Distrital; en el cómputo distrital, la diferencia entre boletas y marcas puede ser causal de recuento en grupo de trabajo; si subsiste y es determinante, puede configurar nulidad de votación en esa casilla",
+       "Los funcionarios corrigen la Lista Nominal agregando marcas manualmente hasta igualar el número"],
+    c:1,
+    ex:"Los funcionarios NO anulan en sede ni alteran la Lista Nominal: sólo documentan. La inconsistencia numérica es causal normada de recuento en el Cómputo Distrital (grupo de trabajo). Si tras el recuento persiste y es determinante, puede configurar nulidad de votación en esa casilla conforme al principio de conservación: solo anula si es determinante para el resultado." },
+
+  { sa:"4.1", sal:"Procedimientos sustantivos del proceso electoral", area:"Proceso electoral", t:"dir",
+    q:"¿Qué implicaciones tiene la doble insaculación para la integración de Mesas Directivas de Casilla?",
+    o:["Es un formalismo sin impacto en la imparcialidad del proceso",
+       "La primera insaculación (por mes de nacimiento y letra del apellido) selecciona el universo a notificar y capacitar; la segunda, entre capacitados y aprobados, define propietarios y suplentes por cargo; garantiza aleatoriedad (imparcialidad) e idoneidad (capacitación comprobada)",
+       "Solo se realiza una insaculación; la 'segunda' es reacomodo administrativo coloquial"],
+    c:1,
+    ex:"La doble insaculación materializa dos principios en tensión: aleatoriedad (imparcialidad, evitar designación discrecional) e idoneidad (que sólo integren mesas ciudadanos capacitados y aprobados). Ambos sorteos se realizan en sesión pública del Consejo General y/o los Consejos Distritales." },
+
+  { sa:"4.1", sal:"Procedimientos sustantivos del proceso electoral", area:"Proceso electoral", t:"rel",
+    relTitle:"Relacione cada personal operativo del INE con su función durante la preparación y jornada",
+    colA:{ title:"Figura", items:["CAE","SE","Vocal de Capacitación","Vocal de Organización"] },
+    colB:{ title:"Función principal", items:[
+      "a) Planear la ubicación de casillas, distribución de material electoral y recepción de paquetes en el Consejo Distrital",
+      "b) Coordinar directamente en campo a un grupo de Capacitadores-Asistentes, verificar avances y validar reportes",
+      "c) Realizar visitas domiciliarias, notificar nombramientos, capacitar a ciudadanos y asistir a funcionarios el día de la jornada",
+      "d) Dirigir y supervisar el programa de integración de mesas directivas y educación cívica en el distrito",
+      "e) Presidir el Consejo Distrital y dar fe de los actos electorales"] },
+    q:"Seleccione la opción con las relaciones correctas:",
+    o:["1c, 2b, 3d, 4a",
+       "1a, 2d, 3b, 4c",
+       "1b, 2c, 3a, 4d"],
+    c:0,
+    ex:"CAE (c) → trabajo directo en campo (visitas, notificaciones, capacitación, asistencia). SE (b) → supervisor de un grupo de CAE, enlace con la Junta. Vocal de Capacitación (d) → dirige el programa de integración y educación cívica. Vocal de Organización (a) → ubicación de casillas, distribución de material, recepción de paquetes. La 'e' es distractor: quien preside el Consejo Distrital es su presidente (Vocal Ejecutivo es Secretario)." },
+
+  { sa:"4.1", sal:"Procedimientos sustantivos del proceso electoral", area:"Proceso electoral", t:"dir",
+    q:"Sobre el Voto de los Mexicanos Residentes en el Extranjero (VMRE) por internet, ¿qué controles de seguridad aplican?",
+    o:["Es idéntico al voto postal sin controles tecnológicos adicionales",
+       "Requiere inscripción al LNERE, credencial vigente, autenticación multifactor, cifrado extremo a extremo, separación criptográfica entre identidad y voto (anonimización), auditorías técnicas por terceros y cumplimiento de los lineamientos del Consejo General",
+       "Sólo requiere conexión a internet y el número de credencial"],
+    c:1,
+    ex:"El sistema de voto por internet (SIVEI) combina: inscripción previa al LNERE, credenciales de acceso, autenticación multifactor, cifrado extremo a extremo, separación criptográfica entre identidad del votante y contenido del voto (anonimización), bitácoras, auditorías técnicas por terceros y cumplimiento de lineamientos del Consejo General." },
+
+  { sa:"4.1", sal:"Procedimientos sustantivos del proceso electoral", area:"Proceso electoral", t:"dir",
+    q:"¿Qué diferencia sustantiva existe entre COALICIÓN y CANDIDATURA COMÚN conforme a la LGPP?",
+    o:["Son sinónimos jurídicos con distinto nombre según la elección",
+       "COALICIÓN: convenio formal entre partidos con emblema conjunto (parcial o total), reglas específicas de distribución de votos y tope común de campaña. CANDIDATURA COMÚN (típicamente local): los partidos postulan al mismo candidato manteniendo sus emblemas separados; cada partido conserva sus votos individualmente para representación proporcional y umbrales",
+       "La coalición sólo aplica a nivel municipal y la candidatura común a nivel federal"],
+    c:1,
+    ex:"En COALICIÓN hay emblema conjunto (parcial/total), reglas específicas de distribución del voto y tope común. En CANDIDATURA COMÚN cada partido mantiene emblema separado en la boleta y los votos se computan individualmente para RP y umbrales, aunque el candidato sea el mismo. La regulación concreta está en la LGPP y las leyes electorales locales." },
+
+  { sa:"4.1", sal:"Procedimientos sustantivos del proceso electoral", area:"Proceso electoral", t:"dir",
+    q:"¿Cuándo puede un Consejo Distrital suspender la entrega de la Constancia de Mayoría tras la Declaración de Validez de la Elección?",
+    o:["Son actos definitivos e inimpugnables desde su emisión",
+       "Cuando existan Juicios de Inconformidad presentados que puedan afectar el resultado; una vez resueltos por la Sala Regional del TEPJF se entrega constancia al ganador firme; la Reconsideración ante Sala Superior puede modificarla en supuestos específicos",
+       "Sólo pueden impugnarse por partidos políticos, nunca por candidatos independientes"],
+    c:1,
+    ex:"Régimen de definitividad escalonada: el Consejo Distrital realiza cómputo, declara validez y entrega constancia; si hay JIN pendientes, suspende la entrega hasta que la Sala Regional resuelva. La Sala Regional puede confirmar, modificar o revocar; y en supuestos específicos procede Reconsideración ante Sala Superior." },
+
+  { sa:"4.1", sal:"Procedimientos sustantivos del proceso electoral", area:"Proceso electoral", t:"dir",
+    q:"Respecto al voto anticipado implementado por el INE, ¿qué grupos atiende y qué mecanismos aplican?",
+    o:["Sólo aplica a ciudadanos en el extranjero",
+       "Personas en prisión preventiva (que conservan derechos políticos) y personas con movilidad reducida severa; se realiza en fechas previas a la jornada con procedimientos específicos (urnas portátiles, sellado y resguardo, personal acreditado, registro documental, traslado custodiado hasta el escrutinio junto con las casillas regulares)",
+       "Aplica a cualquier ciudadano que lo solicite con 60 días de anticipación"],
+    c:1,
+    ex:"El voto anticipado opera conforme a lineamientos específicos del Consejo General: dirigido a personas en prisión preventiva (con derechos políticos vigentes) y personas con movilidad reducida severa. Procedimientos de control: urnas especiales, sellado, custodia, actas específicas y traslado seguro hasta el momento del escrutinio junto con las casillas regulares." },
+
+  { sa:"4.1", sal:"Procedimientos sustantivos del proceso electoral", area:"Proceso electoral", t:"dir",
+    q:"Sobre la paridad de género en postulaciones, ¿cómo opera la verificación distrital conforme a criterios del TEPJF?",
+    o:["Es recomendación sin carácter vinculante; los partidos deciden libremente",
+       "Es principio constitucional y legal: 50% mujeres y 50% hombres, fórmula completa del mismo género (propietario/suplente); se verifican paridad horizontal (misma proporción entre distritos 'ganables' y 'perdedores') y alternancia; el incumplimiento lleva a requerimiento y, persistiendo, a negativa de registro",
+       "Sólo aplica para elecciones locales"],
+    c:1,
+    ex:"Mandato del Art. 41 CPEUM y LGIPE/LGPP más jurisprudencia del TEPJF: 50/50 en postulaciones, fórmulas del mismo género, paridad horizontal (que los partidos no concentren mujeres en distritos perdedores), alternancia. Los Consejos Distritales verifican en el registro local; incumplimiento deriva en requerimiento y, persistiendo, negativa de registro." },
+
+  { sa:"4.1", sal:"Procedimientos sustantivos del proceso electoral", area:"Proceso electoral", t:"cas",
+    p:"En un distrito, durante la etapa de preparación, una colonia presenta problemas graves de seguridad pública que impiden a los CAE realizar visitas domiciliarias. El avance es del 40% cuando faltan 8 días para el corte.",
+    pt:"Caso práctico · Contingencia operativa",
+    q:"¿Cuál es la respuesta operativa correcta del Vocal Ejecutivo Distrital?",
+    o:["Continuar las visitas normalmente sin variaciones",
+       "Activar el protocolo: coordinar con el Vocal de Capacitación, informar a la Junta Local y la DECEyEC, solicitar apoyo de seguridad pública por conductos oficiales, reorganizar rutas y calendarios, considerar visitas con personal adicional y reportar al Consejo Distrital; documentar toda desviación del plan en minutas y acuerdos",
+       "Suspender las visitas en esa colonia y excluir a sus ciudadanos de la insaculación"],
+    c:1,
+    ex:"Los protocolos operativos del INE prevén: escalamiento institucional (Junta Local → DECEyEC), coordinación con autoridades de seguridad por oficio, reorganización operativa documentada, reporte al Consejo Distrital. La exclusión de ciudadanos por motivos de seguridad no es automática ni arbitraria: requiere agotar alternativas y se decide con criterios normados." },
+
+  /* ══════════════════════════════════
+     5.1  RECURSOS FINANCIEROS Y MATERIALES  (4)
+  ══════════════════════════════════ */
+  { sa:"5.1", sal:"Recursos financieros y materiales", area:"Gestión administrativa institucional", t:"rel",
+    relTitle:"Relacione cada procedimiento de contratación con su supuesto de procedencia conforme al Reglamento de Adquisiciones del INE",
+    colA:{ title:"Procedimiento", items:["Licitación pública","Invitación a cuando menos tres personas","Adjudicación directa"] },
+    colB:{ title:"Supuesto general de procedencia", items:[
+      "a) Montos intermedios conforme a los umbrales anuales o cuando una licitación pública haya sido declarada desierta",
+      "b) Montos superiores a los umbrales anuales; regla general que garantiza mayor competencia y transparencia",
+      "c) Montos menores o excepciones fundadas y motivadas (urgencia, exclusividad, caso fortuito, emergencia) conforme al Reglamento",
+      "d) Cualquier monto a discreción del titular del órgano contratante sin sujeción a reglas"] },
+    q:"Seleccione la opción con las relaciones correctas:",
+    o:["1b, 2a, 3c",
+       "1a, 2b, 3c",
+       "1c, 2a, 3b"],
+    c:0,
+    ex:"Licitación pública (b): regla general, montos superiores, mayor competencia y transparencia. Invitación a cuando menos tres personas (a): montos intermedios o licitación desierta. Adjudicación directa (c): montos menores o excepciones fundadas y motivadas. La 'd' es distractor: no existe la contratación discrecional; toda excepción debe fundarse y documentarse." },
+
+  { sa:"5.1", sal:"Recursos financieros y materiales", area:"Gestión administrativa institucional", t:"seq",
+    listadoTitle:"Documentos que debe integrar el expediente de adquisición en la Junta Distrital (desordenados):",
+    listado:[
+      "Contrato firmado entre el INE y el proveedor adjudicado",
+      "Cotizaciones de los proveedores participantes y cuadro comparativo",
+      "Suficiencia presupuestal que acredite disponibilidad del recurso",
+      "Requerimiento del área usuaria con especificaciones técnicas",
+      "Acta o evidencia documental de la entrega-recepción del bien o servicio"],
+    q:"¿Cuál es la secuencia correcta del ciclo de adquisición conforme al Manual de Normas Administrativas?",
+    o:["4, 3, 2, 1, 5",
+       "3, 4, 1, 2, 5",
+       "4, 2, 1, 3, 5"],
+    c:0,
+    ex:"Orden correcto: (4) REQUERIMIENTO del área usuaria (inicia el proceso) → (3) SUFICIENCIA presupuestal (acredita disponibilidad) → (2) COTIZACIONES y cuadro comparativo (selecciona proveedor) → (1) CONTRATO formalizado → (5) ENTREGA-RECEPCIÓN documentada (cierra ciclo). Sin suficiencia presupuestal previa, no puede formalizarse la contratación." },
+
+  { sa:"5.1", sal:"Recursos financieros y materiales", area:"Gestión administrativa institucional", t:"cas",
+    p:"Una Junta Distrital requiere contratar servicios de mantenimiento eléctrico por 320,000 pesos durante el proceso electoral. El servicio es urgente: la instalación presenta fallas intermitentes que amenazan la operación. El presupuesto disponible cubre el gasto.",
+    pt:"Caso práctico · Adquisición urgente",
+    q:"Conforme al Reglamento de Adquisiciones del INE y el Manual de Normas Administrativas, ¿cuál es el procedimiento idóneo?",
+    o:["Adjudicación directa inmediata con un solo proveedor sin formalidad, dado el carácter urgente",
+       "Por el monto típicamente corresponde invitación a cuando menos tres personas (los umbrales se actualizan anualmente); la urgencia debe acreditarse con dictamen técnico y, sólo en casos de excepción real, puede fundarse adjudicación directa; en cualquier caso se integra expediente completo (requerimiento, suficiencia, cotizaciones, justificación, contrato, entrega-recepción)",
+       "Licitación pública obligatoria con al menos 30 días de publicación antes de contratar"],
+    c:1,
+    ex:"Los umbrales se publican y actualizan anualmente. La urgencia es excepción NORMADA, no atajo: requiere dictamen técnico fundado. En cualquier caso se integra expediente completo para trazabilidad y control. La adjudicación directa sin formalidad sería irregular." },
+
+  { sa:"5.1", sal:"Recursos financieros y materiales", area:"Gestión administrativa institucional", t:"dir",
+    q:"¿Qué diferencia existe entre el fondo revolvente y los recursos programados conforme al Manual de Normas Administrativas en Materia de Recursos Financieros del INE (2019)?",
+    o:["Son el mismo instrumento sin diferencias operativas",
+       "El fondo revolvente es asignación para gastos menores, urgentes y de operación cotidiana con topes por erogación, comprobable contra facturas y al cierre del ejercicio; los recursos programados son partidas presupuestales para proyectos, contratos o actividades específicas del anteproyecto anual, con procedimientos y comprobación conforme al programa; ambos sujetos a disciplina presupuestal y registro contable",
+       "Sólo el fondo revolvente requiere comprobación; los programados pueden ejercerse sin comprobar"],
+    c:1,
+    ex:"Fondo revolvente: anticipo para gastos operativos menores e inmediatos, con topes, reposición periódica y liquidación al cierre. Recursos programados: partidas para proyectos o actividades específicas del anteproyecto, con procedimientos de ejercicio y comprobación conforme al rubro. Ambos se rigen por disciplina presupuestal, austeridad y registro contable." },
+
+  /* ══════════════════════════════════
+     5.2  GESTIÓN DE RECURSOS HUMANOS EN EL INE  (2)
+  ══════════════════════════════════ */
+  { sa:"5.2", sal:"Gestión de recursos humanos en el INE", area:"Gestión administrativa institucional", t:"rel",
+    relTitle:"Relacione cada figura de personal del INE con su régimen laboral y de permanencia",
+    colA:{ title:"Figura", items:["Miembro del SPEN en rama ejecutiva (p. ej. Vocal Ejecutivo)","Personal de la rama administrativa","Personal eventual (CAE, SE)"] },
+    colB:{ title:"Régimen aplicable", items:[
+      "a) Contratación temporal por proceso electoral, con procedimientos reglados de selección y sin estabilidad posterior",
+      "b) Ingreso por concurso de oposición del Servicio, evaluación periódica, capacitación obligatoria, permanencia por mérito; régimen disciplinario específico",
+      "c) Régimen laboral conforme a las condiciones generales de trabajo del INE y normativa interna; permanencia ordinaria",
+      "d) Designación libre y directa del Consejero Presidente sin requisitos"] },
+    q:"Seleccione la opción con las relaciones correctas:",
+    o:["1b, 2c, 3a",
+       "1a, 2b, 3c",
+       "1c, 2a, 3b"],
+    c:0,
+    ex:"Miembro del SPEN (b): concurso de oposición, evaluación, capacitación, permanencia por mérito. Rama administrativa (c): condiciones generales de trabajo del INE, permanencia ordinaria. Personal eventual CAE/SE (a): contratación temporal por proceso electoral, procedimientos reglados, sin estabilidad posterior. La 'd' es distractor: no existe designación libre para estos cargos." },
+
+  { sa:"5.2", sal:"Gestión de recursos humanos en el INE", area:"Gestión administrativa institucional", t:"cas",
+    p:"Un Vocal Ejecutivo tiene conocimiento de que una servidora del SPEN bajo su supervisión ha sido objeto de conductas reiteradas que podrían constituir hostigamiento laboral por parte de otra persona miembro del Servicio.",
+    pt:"Caso práctico · Protocolo institucional",
+    q:"Conforme al Protocolo del INE y el régimen de responsabilidades, ¿cuál es la actuación correcta?",
+    o:["Esperar a que la servidora presente formalmente queja ante el OIC; no actuar para no prejuzgar",
+       "Aplicar el Protocolo para Prevenir, Atender, Sancionar y Reparar el Hostigamiento: escuchar con perspectiva de género y confidencialidad, informar a la persona sobre canales formales (OIC, Unidad Técnica de Igualdad), adoptar medidas provisionales para separar a las partes y evitar represalias, documentar los hechos y dar aviso institucional; la omisión del superior puede configurar responsabilidad administrativa propia",
+       "Despedir de inmediato a la persona denunciada sin procedimiento, para proteger a la presunta víctima"],
+    c:1,
+    ex:"El Protocolo del INE implica: (1) recepción con perspectiva de género y confidencialidad; (2) información de canales formales (OIC, Unidad Técnica de Igualdad); (3) medidas provisionales de separación; (4) documentación; (5) aviso institucional. La OMISIÓN del superior ante conocimiento de los hechos configura responsabilidad administrativa conforme a la LGRA. Despedir sin procedimiento viola derechos de la persona denunciada." }
+
+];
+
+/* ═══════════════════════════════════════════════════
+   ALEATORIZACIÓN
+═══════════════════════════════════════════════════ */
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function shuffleOptions(q) {
+  const indices = [0, 1, 2];
+  const shuffled = shuffleArray(indices);
+  return { ...q, o: shuffled.map(i => q.o[i]), c: shuffled.indexOf(q.c) };
+}
+const SUBS = ["1.1","1.2","2.1","2.2","2.3","3.1","4.1","5.1","5.2"];
+const shuffledQ = SUBS.flatMap(sub =>
+  shuffleArray(Q.filter(q => q.sa === sub)).map(q => shuffleOptions(q))
+);
+Q.length = 0;
+shuffledQ.forEach(q => Q.push(q));
+
+/* ═══════════════════════════════════════════════════
+   ESTADO GLOBAL
+═══════════════════════════════════════════════════ */
+const TIME_LIMIT = 50 * 60;
+let answers, revealed, current, timerInterval, secondsLeft;
+
+const SS = {
+  "1.1":{bg:"#fce4ec",color:"#880e4f",icon:"🗳️"},
+  "1.2":{bg:"#fce4ec",color:"#ad1457",icon:"🙋"},
+  "2.1":{bg:"#e8eaf6",color:"#1a237e",icon:"⚖️"},
+  "2.2":{bg:"#f3e5f5",color:"#6a1b9a",icon:"🚩"},
+  "2.3":{bg:"#ffebee",color:"#b71c1c",icon:"🚫"},
+  "3.1":{bg:"#e3f2fd",color:"#0d47a1",icon:"🏢"},
+  "4.1":{bg:"#e0f7fa",color:"#006064",icon:"📋"},
+  "5.1":{bg:"#fff8e1",color:"#f57f17",icon:"💰"},
+  "5.2":{bg:"#e8f5e9",color:"#1b5e20",icon:"👥"}
+};
+
+const TYPE_LABELS = {
+  "dir":{ cls:"dir", label:"🟢 DIRECTO" },
+  "cas":{ cls:"cas", label:"🟠 CASO" },
+  "seq":{ cls:"seq", label:"🔵 SECUENCIA" },
+  "rel":{ cls:"rel", label:"🟣 RELACIÓN" }
+};
+
+/* ═══════════════════════════════════════════════════
+   INICIO
+═══════════════════════════════════════════════════ */
+function startExam() {
+  answers  = new Array(Q.length).fill(null);
+  revealed = new Array(Q.length).fill(false);
+  current  = 0;
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('examScreen').classList.remove('hidden');
+  document.getElementById('navBar').classList.remove('hidden');
+  renderQuestion(0);
+  startTimer();
+}
+
+/* ═══════════════════════════════════════════════════
+   RENDER
+═══════════════════════════════════════════════════ */
+function renderQuestion(idx) {
+  current = idx;
+  const q = Q[idx], sc = SS[q.sa] || {bg:"#fce4ec",color:"#880e4f",icon:"📌"};
+  const isR = revealed[idx], sel = answers[idx];
+
+  let ph = '';
+  if (q.p) ph = `<div class="passage"><div class="passage-label">📄 ${q.pt}</div>${q.p.replace(/\n/g,'<br>')}</div>`;
+
+  // Bloque de listado para secuencia
+  let listadoHTML = '';
+  if (q.t === 'seq' && q.listado) {
+    const items = q.listado.map((it, i) => `<li><strong>${i+1}.</strong> ${it}</li>`).join('');
+    listadoHTML = `<div class="listado">
+      <div class="listado-title">📋 ${q.listadoTitle || 'Elementos a ordenar'}</div>
+      <ul style="list-style:none;padding-left:0">${items}</ul>
+    </div>`;
+  }
+
+  // Bloque de relación de columnas
+  let relHTML = '';
+  if (q.t === 'rel' && q.colA && q.colB) {
+    const aItems = q.colA.items.map((it, i) => `<li><strong>${i+1}.</strong> ${it}</li>`).join('');
+    const bItems = q.colB.items.map(it => `<li>${it}</li>`).join('');
+    relHTML = `<div class="listado">
+      <div class="listado-title">🔗 ${q.relTitle || 'Relacione las columnas'}</div>
+      <div class="rel-cols">
+        <div class="rel-col">
+          <div class="rel-col-title">${q.colA.title}</div>
+          <ul style="list-style:none;padding-left:0">${aItems}</ul>
+        </div>
+        <div class="rel-col">
+          <div class="rel-col-title">${q.colB.title}</div>
+          <ul>${bItems}</ul>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  const L = ['A','B','C'];
+  const opts = q.o.map((o, i) => {
+    let cls = 'option', icon = '';
+    if (isR) {
+      cls += ' disabled';
+      if (i === q.c) { cls += ' correct'; icon = '<span class="opt-icon">✅</span>'; }
+      else if (i === sel && i !== q.c) { cls += ' incorrect'; icon = '<span class="opt-icon">❌</span>'; }
+    } else if (i === sel) cls += ' selected';
+    return `<div class="${cls}" onclick="selOpt(${idx},${i})">
+      <div class="option-letter">${L[i]}</div>
+      <div class="opt-text">${o}</div>${icon}
+    </div>`;
+  }).join('');
+
+  const ri = isR && sel !== null && sel !== q.c
+    ? ['A','B','C'][sel] + ' era incorrecta'
+    : '';
+
+  const typeInfo = TYPE_LABELS[q.t] || TYPE_LABELS["dir"];
+  const typeBadge = `<span class="q-type ${typeInfo.cls}">${typeInfo.label}</span>`;
+
+  document.getElementById('examScreen').innerHTML = `
+    <div class="question-card">
+      <div class="q-meta">
+        <span class="q-badge" style="background:${sc.bg};color:${sc.color}">${sc.icon} ${q.sal}</span>
+        <div class="q-right">${typeBadge}<span class="q-num">${idx+1}/${Q.length}</span></div>
+      </div>
+      ${ph}
+      ${listadoHTML}
+      ${relHTML}
+      <div class="question-text">${q.q}</div>
+      <div class="options">${opts}</div>
+      <div class="explanation ${isR ? 'show' : ''}"><strong>${ri}${ri ? ' — ' : ''}Explicación:</strong> ${q.ex}</div>
+    </div>
+    ${!isR && answers[idx] !== null
+      ? `<div class="ver-sol-wrap"><button class="btn-ver-sol" onclick="rev(${idx})">Ver explicación 💡</button></div>`
+      : ''}
+  `;
+
+  document.getElementById('progressBar').style.width = ((idx+1)/Q.length*100) + '%';
+  document.getElementById('navCurrent').textContent = idx + 1;
+  document.getElementById('navTotal').textContent   = Q.length;
+  document.getElementById('btnPrev').disabled = idx === 0;
+  document.getElementById('btnNext').textContent = idx === Q.length-1 ? '🏁 Finalizar' : 'Sig. →';
+  window.scrollTo({top: 0, behavior: 'instant'});
+}
+
+function selOpt(qi, oi) { if (revealed[qi]) return; answers[qi] = oi; renderQuestion(qi); }
+function rev(idx) { revealed[idx] = true; renderQuestion(idx); }
+function nextQ() { if (current < Q.length-1) renderQuestion(current+1); else showResults(); }
+function prevQ() { if (current > 0) renderQuestion(current-1); }
+
+/* ═══════════════════════════════════════════════════
+   TIMER
+═══════════════════════════════════════════════════ */
+function startTimer() {
+  secondsLeft = TIME_LIMIT;
+  timerInterval = setInterval(() => {
+    secondsLeft--;
+    const m = Math.floor(secondsLeft/60).toString().padStart(2,'0');
+    const s = (secondsLeft%60).toString().padStart(2,'0');
+    const el = document.getElementById('timer');
+    el.textContent = `${m}:${s}`;
+    el.className = 'timer' + (secondsLeft < 300 ? ' danger' : secondsLeft < 600 ? ' warning' : '');
+    if (secondsLeft <= 0) { clearInterval(timerInterval); showResults(); }
+  }, 1000);
+}
+
+/* ═══════════════════════════════════════════════════
+   RESULTADOS
+═══════════════════════════════════════════════════ */
+function showResults() {
+  clearInterval(timerInterval);
+  document.getElementById('examScreen').classList.add('hidden');
+  document.getElementById('navBar').classList.add('hidden');
+
+  const total    = Q.length;
+  const answered = answers.filter(a => a !== null).length;
+  const correct  = answers.filter((a, i) => a === Q[i].c).length;
+  const wrong    = answered - correct;
+  const skipped  = total - answered;
+  const pct      = Math.round(correct / total * 100);
+
+  const areas = {};
+  Q.forEach((q, i) => {
+    if (!areas[q.area]) areas[q.area] = {total:0, correct:0};
+    areas[q.area].total++;
+    if (answers[i] === q.c) areas[q.area].correct++;
+  });
+
+  const subs = {};
+  Q.forEach((q, i) => {
+    if (!subs[q.sa]) subs[q.sa] = {label:q.sal, total:0, correct:0};
+    subs[q.sa].total++;
+    if (answers[i] === q.c) subs[q.sa].correct++;
+  });
+
+  // Desempeño por tipo de reactivo
+  const types = {};
+  Q.forEach((q, i) => {
+    const t = q.t || "dir";
+    if (!types[t]) types[t] = {total:0, correct:0};
+    types[t].total++;
+    if (answers[i] === q.c) types[t].correct++;
+  });
+
+  const weak = Object.entries(subs).filter(([,s]) => s.correct/s.total < 0.6).map(([,s]) => s.label);
+  const cc   = pct >= 70 ? 'score-good' : pct >= 50 ? 'score-mid' : 'score-low';
+  const msg  = pct >= 80 ? '¡Excelente! Dominas los formatos y el contenido del examen.'
+             : pct >= 60 ? 'Buen nivel. Refuerza los temas marcados para consolidar.'
+             : 'Diagnóstico listo. Estudia los temas señalados antes del examen.';
+
+  const areaColors = {
+    "Participación política":              "#880e4f",
+    "Justicia electoral":                  "#1a237e",
+    "Instituto Nacional Electoral":        "#0d47a1",
+    "Proceso electoral":                   "#006064",
+    "Gestión administrativa institucional":"#1b5e20"
+  };
+
+  const rows = Object.entries(areas).map(([name, a]) => {
+    const p    = Math.round(a.correct / a.total * 100);
+    const icon = p >= 80 ? '✅' : p >= 60 ? '⚠️' : '❌';
+    const bc   = p >= 60
+      ? `linear-gradient(90deg,${areaColors[name]||'#880e4f'},#e91e8c)`
+      : 'linear-gradient(90deg,#c62828,#ef5350)';
+    return `<div class="area-row">
+      <div class="area-name">${icon} ${name}</div>
+      <div class="area-bar-wrap"><div class="area-bar" style="width:${p}%;background:${bc}"></div></div>
+      <div class="area-pct" style="color:${p>=60?'#880e4f':'#c62828'}">${p}%</div>
+    </div>`;
+  }).join('');
+
+  const typeLabelsMap = {"dir":"🟢 Directo","cas":"🟠 Caso","seq":"🔵 Secuencia","rel":"🟣 Relación"};
+  const typeRows = Object.entries(types).map(([t, a]) => {
+    const p = Math.round(a.correct / a.total * 100);
+    const bc = p >= 60
+      ? 'linear-gradient(90deg,#880e4f,#e91e8c)'
+      : 'linear-gradient(90deg,#c62828,#ef5350)';
+    return `<div class="area-row">
+      <div class="area-name">${typeLabelsMap[t]} (${a.correct}/${a.total})</div>
+      <div class="area-bar-wrap"><div class="area-bar" style="width:${p}%;background:${bc}"></div></div>
+      <div class="area-pct" style="color:${p>=60?'#880e4f':'#c62828'}">${p}%</div>
+    </div>`;
+  }).join('');
+
+  const wb = weak.length
+    ? `<div class="weak-banner"><h4>🎯 Estudia esto primero:</h4><p>Menos del 60% en estas subáreas. Son clave para el cargo.</p><div class="weak-tags">${weak.map(t=>`<span class="weak-tag">📌 ${t}</span>`).join('')}</div></div>`
+    : `<div style="background:#fce4ec;border-radius:10px;padding:13px;margin:13px 0;color:#880e4f;font-weight:600">✅ ¡Dominas todas las áreas técnicas!</div>`;
+
+  const tu = TIME_LIMIT - secondsLeft;
+  const tm = Math.floor(tu/60), ts = tu%60;
+
+  document.getElementById('resultsScreen').innerHTML = `
+    <div class="results-screen">
+      <div style="background:#fce4ec;border-radius:10px;padding:9px 14px;margin-bottom:16px;font-size:.8rem;color:#880e4f;font-weight:600">
+        📋 DIAGNÓSTICO V6 · FORMATOS OFICIALES — ${new Date().toLocaleDateString('es-MX')}
+      </div>
+      <div class="score-circle ${cc}">${pct}%<div class="score-sub">${correct}/${total}</div></div>
+      <h2 style="margin-bottom:7px">${msg}</h2>
+      <p style="margin-bottom:18px;color:#777;font-size:.83rem">Tiempo: ${tm}m ${ts}s · Respondidas: ${answered}/${total}</p>
+      <div class="stats-grid">
+        <div class="stat-card stat-correct"><div class="n">${correct}</div><div class="l">✅ Correctas</div></div>
+        <div class="stat-card stat-wrong"><div class="n">${wrong}</div><div class="l">❌ Incorrectas</div></div>
+        <div class="stat-card stat-skip"><div class="n">${skipped}</div><div class="l">⏭️ Saltadas</div></div>
+      </div>
+      ${wb}
+      <div style="text-align:left;margin-bottom:22px">
+        <h3 style="font-size:.87rem;font-weight:700;color:#444;margin-bottom:9px">Desempeño por área</h3>
+        ${rows}
+      </div>
+      <div style="text-align:left;margin-bottom:22px">
+        <h3 style="font-size:.87rem;font-weight:700;color:#444;margin-bottom:9px">Desempeño por tipo de reactivo</h3>
+        ${typeRows}
+      </div>
+      <div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-primary btn-lg" onclick="reviewExam()">Revisar con explicaciones</button>
+        <button class="btn btn-secondary btn-lg" onclick="location.reload()">🔀 Nuevo diagnóstico</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('resultsScreen').classList.remove('hidden');
+  window.scrollTo(0, 0);
+}
+
+function reviewExam() {
+  document.getElementById('resultsScreen').classList.add('hidden');
+  document.getElementById('examScreen').classList.remove('hidden');
+  document.getElementById('navBar').classList.remove('hidden');
+  revealed = revealed.map(() => true);
+  renderQuestion(0);
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
